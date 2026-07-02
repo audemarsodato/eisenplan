@@ -25,7 +25,7 @@ userSchema.statics.signup = async function(email, password) { // static method c
         if (userExists) {
                 throw Error('Email already in use')
         }
-        
+
         if (!validator.isEmail(email)) {
                 throw Error('Invalid email')
         }
@@ -34,11 +34,35 @@ userSchema.statics.signup = async function(email, password) { // static method c
                 throw Error('Weak password')
         }
 
-
         const salt = await bcrypt.genSalt()
         const hashed = await bcrypt.hash(password, salt)
 
         const user = await this.create({email, password: hashed})
+
+        return user
+}
+
+userSchema.statics.login = async function(email, password) {
+        // check input validation
+        // check if email does not exist
+        // get user 
+        // check password if correct
+        // return user
+
+        if (!email || !password) {
+                throw Error('Missing required fields')
+        }
+
+        const user = await this.findOne({ email })
+        if (!user) {
+                throw Error('Incorrect email')
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password)
+
+        if (!isMatch) {
+                throw Error('Incorrect password')
+        }
 
         return user
 }
