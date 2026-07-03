@@ -1,14 +1,19 @@
 const { mongoose } = require('mongoose')
 const Task = require('../models/taskModel')
 
+/* 
+Transfer these to constants json or
+config.task.json or .js for constants
+*/
 const MAX_PENDING_TASK_PER_QUADRANT = 3
 const STATUSES = ['pending', 'done']
 const DEFAULT_STATUS = 'pending'
 const DEFAULT_QUADRANT = 2
 
-// TODO:
-// add check for every time the frontend send data
-// check if the req is not json
+/*
+        Once frontend start sending or using jwt or bearer token,
+        Then start using user_id from the req.user_id for the actuall authorization
+*/
 
 async function getTasks(req, res) {
         const user_id = req.headers.user_id
@@ -86,6 +91,13 @@ async function updateTask(req, res) {
         if (title !== undefined) updates.title = title
 
         try {
+                /*
+                        TODO
+                        Use findOne and use task id and user id as filter
+                        user id makes sure it belongs to the correct user
+
+                        line 101, 114
+                */
                 const currentTask = await Task.findById(id)
 
                 if (!currentTask) return res.status(404).json({error: 'Task does not exists! Task may already been deleted.'})
@@ -133,7 +145,8 @@ async function deleteTask(req, res) {
 }
 
 /*
-
+Transitioning from using uuid to authentication.
+Changes the tasks ownership id(user_id) from uuid to the users id
 */
 async function transferTasks(req, res) {
         try {
@@ -142,7 +155,7 @@ async function transferTasks(req, res) {
                 const old_tasks = await Task.find({ user_id: uuid })
                 const result = await Task.updateMany({ user_id: uuid}, { user_id: new_id})
                 const updated_tasks = await Task.find({ user_id: new_id })
-                
+
                 res.status(200).json({old_tasks, result, updated_tasks})
         }
         catch (error) {
