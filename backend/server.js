@@ -7,17 +7,11 @@ const app = express()
 
 const tasksRoutes = require('./routes/tasksRoutes.js')
 const useRoutes = require('./routes/userRoutes.js')
+const requestLogger = require('./middleware/requestLogger.js')
 
 app.use(cors(process.env.FRONTEND_URL))
 app.use(express.json())
-app.use((req, res, next) => {
-        const start = Date.now()
-        res.on('finish', () => {
-                const duration = Date.now() - start
-                console.log(`${req.method} - ${req.originalUrl} - ${res.statusCode} - ${duration}ms`)
-        })
-        next()
-})
+app.use(requestLogger)
 
 app.use('/api/users', useRoutes)
 app.use('/api/tasks', tasksRoutes)

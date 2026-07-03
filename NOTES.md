@@ -177,3 +177,5 @@ It's simple, widely recognized, and scales well as your projects become larger a
 
 ### HTTP status codes
 - 400 - bad request, can be used in missing inputs
+- 401 - unauthorized, Missing id or unkown user, i dont know you
+- 403 - forbidden, User does not have an access to resource, you have no permission for this

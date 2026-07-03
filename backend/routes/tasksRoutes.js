@@ -8,6 +8,11 @@ const {
         deleteTask
 } = require('../controllers/tasksControllers.js')
 
+
+const requireAuth = require('../middleware/requireAuth.js')
+
+router.use(requireAuth)
+
 // CREATE task
 router.post('/', createTask)
 

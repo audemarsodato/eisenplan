@@ -43,12 +43,6 @@ userSchema.statics.signup = async function(email, password) { // static method c
 }
 
 userSchema.statics.login = async function(email, password) {
-        // check input validation
-        // check if email does not exist
-        // get user 
-        // check password if correct
-        // return user
-
         if (!email || !password) {
                 throw Error('Missing required fields')
         }

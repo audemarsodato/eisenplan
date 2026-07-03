@@ -11,11 +11,10 @@ const DEFAULT_QUADRANT = 2
 // check if the req is not json
 
 async function getTasks(req, res) {
-        const user_id = req.headers.user_id 
-        // TODOS:
-        // temporary, replace with re.user._id from the middleware JWT
-        // JWT make sure the user_id is registered and is in the list
-        // it checks if the user is authentic
+        const user_id = req.headers.user_id
+        // const user_id = req.user_id
+        console.log(user_id)
+
         if (!user_id) return res.status(403).json({error: 'Unauthorized access. Token required.'})
 
         try {        
