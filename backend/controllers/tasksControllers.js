@@ -132,9 +132,28 @@ async function deleteTask(req, res) {
         }
 }
 
+/*
+
+*/
+async function transferTasks(req, res) {
+        try {
+                const { uuid, new_id } = req.params
+
+                const old_tasks = await Task.find({ user_id: uuid })
+                const result = await Task.updateMany({ user_id: uuid}, { user_id: new_id})
+                const updated_tasks = await Task.find({ user_id: new_id })
+                
+                res.status(200).json({old_tasks, result, updated_tasks})
+        }
+        catch (error) {
+                res.status(500).json({error: error.message}) 
+        }
+}
+
 module.exports = {
         getTasks,
         createTask,
         updateTask,
-        deleteTask
+        deleteTask,
+        transferTasks
 }

@@ -5,7 +5,8 @@ const {
         createTask,
         getTasks,
         updateTask,
-        deleteTask
+        deleteTask,
+        transferTasks
 } = require('../controllers/tasksControllers.js')
 
 
@@ -24,5 +25,7 @@ router.patch('/:id', updateTask)
 
 // DELETE a task
 router.delete('/:id', deleteTask)
+
+router.patch('/:uuid/:new_id', transferTasks)
 
 module.exports = router
