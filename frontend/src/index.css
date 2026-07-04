@@ -4,6 +4,7 @@
         --red: #FFB7B7;
         --deep-red: #df2d2d;
         --green: #9BE9B9;
+        --deep-green: #024d3d;
         --purple: #E1DDFF;
         --blue: #D1EDFF;
         --gray: #BDBDBD; 
@@ -13,6 +14,8 @@
         --bg: rgba(179, 179, 179, 0.8);
 
         --transition-s: 0.3s;
+
+        --max-width: 1000px;
 }
 
 * {
@@ -47,25 +50,21 @@ body {
 }
 
 .quadrant {
-        /* Layout */
         position: relative;
         overflow: hidden;
         margin: 10px;
         min-height: 0;
         
-        /* Styles */
         border-radius: 20px;
 }
 
 .quadrant-label {
-        /* Layout */
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: 0;
         
-        /* Styles */
         color: white;
         opacity: 0.25;
         font-weight: bold;
@@ -77,12 +76,11 @@ body {
         transition: opacity 0.5s ease;
 }
 
-form input {
+.app form input {
         width: 100%;
         margin: 0.8rem 0 1.5rem 0;
         padding: 1rem 1.5rem;
         
-        /* Styles */
         border-radius: 20px;
         background-color: var(--white);
         border: none;
@@ -92,7 +90,7 @@ form input {
         outline: none;
 }
 
-form input::placeholder {
+.app form input::placeholder {
         font-style: oblique;
         color: var(--text-color);
         opacity: 0.4;
@@ -133,14 +131,12 @@ form input::placeholder {
 }
 
 .empty-quadrant-label {
-        /* Layout */
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: 0;
         
-        /* Styles */
         color: white;
         opacity: 0.7;
         font-weight: bold;
@@ -241,45 +237,6 @@ form input::placeholder {
         opacity: 1;
 }
 
-/* Utility classes */
-.display-none {
-        display: none;
-}
-
-.hidden {
-        opacity: 0;
-}
-
-.scrollable {
-        box-sizing: border-box;
-        height: 100%;
-        overflow-y: auto;
-        padding: 1.5rem 1rem;
-}
-
-.fixed {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-}
-
-.grabbing {
-        opacity: 1;
-        background-color: rgba(255, 255, 255, 1);
-        border-left: none;
-        scale: 1.05;
-        box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1);
-}
-
-.hovered {
-        /* border: 2px dashed var(--text-color); */
-        /* box-shadow: 0px 14px 28px 0px rgba(0,0,0,0.1); */
-        /* filter: brightness(1.07); */
-        filter: brightness(0.85);
-        transition: box-shadow 0.3s ease, filter 0.3s ease;
-}
-
 /* DELETE TASK CONFIRMATIOM MODAL */
 .delete-modal-window {
         position: fixed;
@@ -363,8 +320,124 @@ form input::placeholder {
         color: var(--text-color);
 }
 
+/* Signup page & Login page*/
+.signup-page, .login-page {
+        height: 100vh;
+        padding: 0 16px;
+
+        background-color: var(--solid-white);
+}
+
+.signup-container, .login-container {
+        margin: auto;
+        max-width: 480px;
+}
+
+.signup-page header, .login-page header {
+        padding: 16px 0;
+        max-width: 580px;
+        margin: auto;
+
+}
+
+.signup-page header a, .login-page header a {
+        text-decoration: none;
+        color: var(--deep-green);
+}
+
+.signup-container h1, .login-container h1 {
+        padding: 16px 0;
+        color: var(--text-color);
+}
+
+.signup-container .login-prompt span, .login-container .signup-prompt span {
+        opacity: 0.65;
+        display: inline-block;
+}
+
+.signup-container .login-prompt a, .login-container .signup-prompt a {
+        font-weight: 600;
+        color: var(--deep-green);
+}
+
+.signup-container form, .login-container form {
+        margin: 24px  0;
+}
+
+.signup-container form label, .login-container form label {
+        display: inline-block;
+        margin: 8px 0;
+
+        opacity: 0.65;
+}
+
+.signup-container form input, .login-container form input {
+        width: 100%;
+        padding: 12px 8px;
+        border: 2px solid rgba(0, 0, 0, 0.2);
+
+        border-radius: 10px;
+        background-color: var(--solid-white);  
+        color: var(--text-color);     
+        font-weight: 600;
+}
+
+.email-input {
+        margin-bottom: 16px;
+}
+
+.password-input {
+        position: relative;
+        margin-bottom: 16px;
+}
+
+.password-input .toggle-password {
+        position: absolute;
+        top: 50%;
+        right: 2px;
+        transform: translateY(-50%);
+}
+
+.password-input .toggle-password button {
+        padding: 4px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        cursor: pointer;
+        background-color: rgba(0, 0, 0, 0);
+        border: none;
+        border-left: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.password-input .toggle-password button span {
+        opacity: 0.5;
+        color: #000;
+
+        transition: color 0.3s ease;
+        transition: opacity 0.3s ease;
+}
+
+.password-input .toggle-password button span:hover {
+        color: var(--deep-green);
+        opacity: 1;
+}
+
+.signup-container form button[type="submit"], .login-container form button[type="submit"] {
+        width: 100%;
+        padding: 16px;
+        margin-top: 8px;
+
+        border: none;
+        border-radius: 10px;
+        background-color: var(--deep-green);
+        color: var(--solid-white);
+        font-weight: 600;
+        cursor: pointer;
+}
+
 /* Spinner */
-form {
+.app form {
         position: relative;
 }
 
@@ -408,11 +481,11 @@ form {
                 font-size: 2rem;
         }
 
-        form {
+        .app form {
                 padding: 4px;
         }
 
-        form input {
+        .app form input {
                 margin: 0;
                 padding: 12px 16px;
         }
@@ -438,4 +511,51 @@ form {
         .modal-task {
                 font-size: 14px;
         }
+}
+
+/* Utility classes */
+.display-none {
+        display: none;
+}
+
+.hidden {
+        opacity: 0;
+}
+
+.scrollable {
+        box-sizing: border-box;
+        height: 100%;
+        overflow-y: auto;
+        padding: 1.5rem 1rem;
+}
+
+.fixed {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+}
+
+.grabbing {
+        opacity: 1;
+        background-color: rgba(255, 255, 255, 1);
+        border-left: none;
+        scale: 1.05;
+        box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.hovered {
+        /* border: 2px dashed var(--text-color); */
+        /* box-shadow: 0px 14px 28px 0px rgba(0,0,0,0.1); */
+        /* filter: brightness(1.07); */
+        filter: brightness(0.85);
+        transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.color-red {
+        color: var(--deep-red);
+}
+
+.color-green {
+        color: var(--deep-green);
 }
