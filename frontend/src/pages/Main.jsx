@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import useTasksContext from '../hooks/useTasksContext'
 import userUserContext from '../hooks/useUserContext'
 import DeleteModal from '../components/DeleteModal'
+import Header from '../components/Header'
 
 // TODOS:
 //      drag reordering for task
@@ -54,6 +55,7 @@ export default function Main() {
 
         return (
                 <section className='app'>
+                        <Header />
                         <Quadrants onDelete={setTaskToDelete} isLoading={isLoading}/>
                         <Form isLoading={isLoading}/>
                         {taskToDelete &&

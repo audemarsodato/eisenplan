@@ -5,9 +5,11 @@ export const UserContext = createContext()
 function userReducer(state, action) {
         switch (action.type) {
                 case 'SET':
-                        return {
-                                user_id: action.payload
-                        }
+                        return { user: action.payload }
+                case 'LOGIN':
+                        return { user: action.payload }
+                case 'LOGOUT':
+                        return { user: null }
                 default:
                         return state
         }
@@ -15,8 +17,10 @@ function userReducer(state, action) {
 
 export function UserContextProvider({children}) {
         const [state, dispatch] = useReducer(userReducer, {
-                user_id: null
+                user: null
         })
+
+        console.log('User context:', state)
 
         return (
                 <UserContext.Provider value={{...state, dispatch}}>

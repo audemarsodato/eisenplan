@@ -11,7 +11,7 @@ import userUserContext from '../hooks/useUserContext'
 
 export default function Quadrants({ onDelete, isLoading }) {
         const { tasks, dispatch } = useTasksContext()
-        const { user_id } = userUserContext()
+        const { user } = userUserContext()
         const { showToast } = useToastContext()
         const [ hover, setHovered ] = useState(0)
         
@@ -46,7 +46,7 @@ export default function Quadrants({ onDelete, isLoading }) {
                                         method: 'PATCH',
                                         headers: {
                                                 'Content-Type': 'application/json',
-                                                user_id
+                                                user_id: user
                                         },
                                         body: JSON.stringify(updates)
                                 })

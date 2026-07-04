@@ -10,7 +10,7 @@ export default function Login() {
                                 <h1><Link to={'/'}>EisenPlan</Link></h1>
                         </header>
                         <div className="login-container">
-                                <h1>Sign up</h1>
+                                <h1>Log in</h1>
                                 <p className="signup-prompt">
                                         <span>Don't have an account?</span> <Link to="/signup">Sign up</Link>
                                 </p>
