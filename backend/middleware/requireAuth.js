@@ -11,7 +11,8 @@ async function requireAuth(req, res, next) {
 
                 const { _id } = jwt.verify(token, process.env.SECRET)
 
-                req.user_id = await User.findOne({ _id }).select('_id')
+                // req.user_id = await User.findOne({ _id }).select('_id') 
+                req.user_id = _id /* Avoids db lookup for every request that slows down the request */
                 next()
         }
         catch (error) {

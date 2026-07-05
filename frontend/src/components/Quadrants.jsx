@@ -32,6 +32,7 @@ export default function Quadrants({ onDelete, isLoading }) {
         
         async function moveTask(taskId, targetQuadrant) {
                 const task = tasks.find(task => task._id === taskId)
+                
                 if (task.quadrant !== targetQuadrant) {
                         if (isFull(targetQuadrant, tasks)) {
                                 showToast('Can’t move here — this quadrant already has 3 tasks.')

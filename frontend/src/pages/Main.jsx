@@ -18,19 +18,6 @@ export default function Main() {
         const [ isLoading, setIsLoading ] = useState(true)
 
         useEffect(() => {
-                // const initUser = async () => {
-                //         let storedUUID = localStorage.getItem('uuid')
-                //         if (!storedUUID) {
-                //                 const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/uuid`)
-                //                 const json = await response.json()
-                //                 localStorage.setItem('uuid', json)
-                //                 storedUUID = json
-                //         }
-                //         userDispatch({type: 'SET', payload: storedUUID})
-                        
-                //         getTasks(storedUUID)
-                // }
-                // initUser()
                 getTasks()
         }, [])
 
