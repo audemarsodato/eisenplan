@@ -1,8 +1,41 @@
 import { useState } from "react"
 import { Link } from 'react-router-dom'
+import userUserContext from '../hooks/useUserContext'
+import useToastContext from '../hooks/useToastContext'
 
 export default function Login() {
+        const [ email, setEmail ] = useState(null)
+        const [ password, setPassword ] = useState(null)
         const [ showPassword, setShowPasssword ] = useState(true)
+
+        const [ isLoading, setIsLoading ] = useState(false)
+        const { showToast } = useToastContext()
+        const { dispatch } = userUserContext()
+
+        async function handleLogin(event) {
+                event.preventDefault()
+
+                setIsLoading(true)
+
+                const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/login`, {
+                        method: 'POST',
+                        headers: {
+                                'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({email, password})
+                })
+                const json = await response.json()
+
+                if (!response.ok) {
+                        setIsLoading(false)
+                        showToast(json.error)
+                        return
+                }
+
+                localStorage.setItem('user', JSON.stringify(json))
+                dispatch({type: 'LOGIN', payload: json})
+                setIsLoading(false)
+        }
 
         return (
                 <section className="login-page">
@@ -17,12 +50,12 @@ export default function Login() {
                                 <form>
                                         <label>E-mail</label> 
                                         <br />
-                                        <input type="email" className="email-input"/>
+                                        <input type="email" className="email-input" onChange={event => setEmail(event.target.value)}/>
                                         <br />
                                         <label>Password</label>
                                         <br />
                                         <div className="password-input">
-                                                <input type={showPassword ? "text" : "password"}/>
+                                                <input type={showPassword ? "text" : "password"} onChange={event => setPassword(event.target.value)}/>
                                                 <div className="toggle-password">
                                                         <button type="button" onClick={() => setShowPasssword(!showPassword)}>
                                                                 <span className="material-symbols-outlined">
@@ -32,7 +65,7 @@ export default function Login() {
                                                 </div>
                                         </div>
 
-                                        <button type="submit">Log in</button>
+                                        <button type="submit" onClick={handleLogin}>Log in</button>
                                 </form>
                         </div>
                 </section>

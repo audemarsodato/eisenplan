@@ -16,7 +16,6 @@ export default function Signup() {
                 event.preventDefault()
 
                 setIsLoading(true)
-                setError(null)
 
                 const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signup`, {
                         method: 'POST',
@@ -66,7 +65,7 @@ export default function Signup() {
                                                 </div>
                                         </div>
 
-                                        <button type="submit" onClick={handleSignup} disabled={isLoading}>Sign up</button>
+                                        <button type="submit" onClick={handleSignup} disabled={isLoading}>{isLoading ? 'Signing up...' : 'Sign up'}</button>
                                 </form>
                         </div>
                 </section>
