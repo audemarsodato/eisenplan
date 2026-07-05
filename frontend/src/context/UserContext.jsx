@@ -1,4 +1,4 @@
-import { createContext, useReducer } from 'react'
+import { createContext, useEffect, useReducer } from 'react'
 
 export const UserContext = createContext()
 
@@ -21,6 +21,16 @@ export function UserContextProvider({children}) {
         })
 
         console.log('User context:', state)
+
+        useEffect(() => {
+                const initUser = async () => {
+                        let user = JSON.parse(localStorage.getItem('user'))
+                        if (user) {
+                                dispatch({type: 'LOGIN', payload: user})
+                        }
+                }
+                initUser()
+        }, [])
 
         return (
                 <UserContext.Provider value={{...state, dispatch}}>
