@@ -18,28 +18,29 @@ export default function Main() {
         const [ isLoading, setIsLoading ] = useState(true)
 
         useEffect(() => {
-                const initUser = async () => {
-                        let storedUUID = localStorage.getItem('uuid')
-                        if (!storedUUID) {
-                                const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/uuid`)
-                                const json = await response.json()
-                                localStorage.setItem('uuid', json)
-                                storedUUID = json
-                        }
-                        userDispatch({type: 'SET', payload: storedUUID})
+                // const initUser = async () => {
+                //         let storedUUID = localStorage.getItem('uuid')
+                //         if (!storedUUID) {
+                //                 const response = await fetch(`${import.meta.env.VITE_API_URL}/api/users/uuid`)
+                //                 const json = await response.json()
+                //                 localStorage.setItem('uuid', json)
+                //                 storedUUID = json
+                //         }
+                //         userDispatch({type: 'SET', payload: storedUUID})
                         
-                        getTasks(storedUUID)
-                }
-                initUser()
+                //         getTasks(storedUUID)
+                // }
+                // initUser()
+                getTasks()
         }, [])
 
         const [ taskToDelete, setTaskToDelete ] = useState(null)
         
-        async function getTasks(user_id) {
+        async function getTasks() {
                 try {
                         const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks`, {
                                 headers: {
-                                        user_id
+                                        authorization: `Bearer ${user.token}`
                                 }
                         })
                         const json = await response.json()

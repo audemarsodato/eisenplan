@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import useTasksContext from '../hooks/useTasksContext'
 import userUserContext from '../hooks/useUserContext'
+import useToastContext from '../hooks/useToastContext'
 
 export default function DeleteModal({ taskToDelete, closeModal }) {
         const { dispatch } = useTasksContext()
-        const { user_id } = userUserContext()
+        const { user } = userUserContext()
         const [ isLoading, setIsLoading ] = useState(false)
+        const { showToast } = useToastContext()
         
         /* 
                 Use rollback when using the optimistic updates.
@@ -19,10 +21,15 @@ export default function DeleteModal({ taskToDelete, closeModal }) {
                         const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks/${taskToDelete._id}`, {
                                 method: 'DELETE',
                                 headers: {
-                                        user_id
+                                        authorization: `Bearer ${user.token}`
                                 }
                         })
                         const json = await response.json()
+
+                        if (!response.ok) {
+                                showToast('Failed to delete task')
+                        }
+
                         dispatch({type: 'DELETE', payload: json})
                 }
                 catch (error) {

@@ -9,7 +9,7 @@ export default function Form({ isLoading }) {
         const [ taskInput, setTaskInput ] = useState(null)
         const { tasks, dispatch } = useTasksContext()
         const { showToast } = useToastContext()
-        const { user_id } = userUserContext()
+        const { user } = userUserContext()
         const [ isAdding, setIsAdding ] = useState(false)
         
         // sundin at makinig kay trisha!!!
@@ -36,7 +36,7 @@ export default function Form({ isLoading }) {
                                 method: 'POST',
                                 headers: {
                                         'Content-Type': 'application/json',
-                                        user_id
+                                        authorization: `Bearer ${user.token}`
                                 },
                                 body: JSON.stringify(task)
                         })

@@ -7,11 +7,11 @@ import useTasksContext from '../hooks/useTasksContext'
 import useToastContext from '../hooks/useToastContext'
 
 import { isFull } from '../utilities'
-import userUserContext from '../hooks/useUserContext'
+import useUserContext from '../hooks/useUserContext'
 
 export default function Quadrants({ onDelete, isLoading }) {
         const { tasks, dispatch } = useTasksContext()
-        const { user } = userUserContext()
+        const { user } = useUserContext()
         const { showToast } = useToastContext()
         const [ hover, setHovered ] = useState(0)
         
@@ -46,7 +46,7 @@ export default function Quadrants({ onDelete, isLoading }) {
                                         method: 'PATCH',
                                         headers: {
                                                 'Content-Type': 'application/json',
-                                                user_id: user
+                                                authorization: `Bearer ${user.token}`
                                         },
                                         body: JSON.stringify(updates)
                                 })

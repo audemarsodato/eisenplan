@@ -5,7 +5,7 @@ import userUserContext from '../hooks/useUserContext'
 
 export default function TaskCard({ task, isTopTask, onDelete }) {
         const { dispatch } = useTasksContext()
-        const { user_id } = userUserContext()
+        const { user } = userUserContext()
         const { _id, title, quadrant } = task
         const { ref, listeners, attributes, isDragging, transform } = useDraggable({
                 id: _id
@@ -19,7 +19,7 @@ export default function TaskCard({ task, isTopTask, onDelete }) {
                                 method: 'PATCH',
                                 headers: {
                                         'Content-Type': 'application/json',
-                                        user_id
+                                        authorization: `Bearer ${user.token}`
                                 },
                                 body: JSON.stringify(updates)
                         })

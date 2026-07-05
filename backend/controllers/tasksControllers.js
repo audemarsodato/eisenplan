@@ -16,9 +16,8 @@ const DEFAULT_QUADRANT = 2
 */
 
 async function getTasks(req, res) {
-        const user_id = req.headers.user_id
-        // const user_id = req.user_id
-        console.log(user_id)
+        // const user_id = req.headers.user_id
+        const user_id = req.user_id
 
         if (!user_id) return res.status(403).json({error: 'Unauthorized access. Token required.'})
 
@@ -33,7 +32,7 @@ async function getTasks(req, res) {
 
 async function createTask(req, res) {
         const { title } = req.body
-        const user_id = req.headers.user_id // temporary, replace with re.user._id from the middleware JWT
+        const user_id = req.user_id
         if (!user_id) return res.status(403).json({error: 'Unauthorized access. Token required.'})
 
         let emptyFields = []
@@ -60,7 +59,7 @@ async function createTask(req, res) {
 async function updateTask(req, res) {
         const { id } = req.params
         const { title, quadrant, status } = req.body
-        const user_id = req.headers.user_id // temporary, replace with re.user._id from the middleware JWT
+        const user_id = req.user_id
         if (!user_id) return res.status(403).json({error: 'Unauthorized access. Token required.'})
 
         if (!id) {
@@ -102,7 +101,7 @@ async function updateTask(req, res) {
 
                 if (!currentTask) return res.status(404).json({error: 'Task does not exists! Task may already been deleted.'})
 
-                if(currentTask.user_id.toString() !== user_id) return res.status(403).json({error: 'Action unauthorized. You dont have access to this task.'})
+                if(currentTask.user_id.toString() !== user_id.toString()) return res.status(403).json({error: 'Action unauthorized. You dont have access to this task.'})
 
                 if (updates.quadrant !== undefined && updates.quadrant !== currentTask.quadrant) {
                         const tasksCountInQuadrant = await Task.countDocuments({ quadrant: updates.quadrant, user_id: currentTask.user_id, status: 'pending' })
@@ -121,7 +120,7 @@ async function updateTask(req, res) {
 
 async function deleteTask(req, res) {
         const { id } = req.params
-        const user_id = req.headers.user_id // temporary, replace with re.user._id from the middleware JWT
+        const user_id = req.user_id
         if (!user_id) return res.status(403).json({error: 'Unauthorized access. Token required.'})
 
         if (!id) {
