@@ -6,6 +6,11 @@
   - undefined
   - NaN
 
+Add
+- forgot password
+- Google login or signup
+- delete account
+- edit user details, email, password, etc.
 
 
 You can improve the display task function by seperating the task filter
