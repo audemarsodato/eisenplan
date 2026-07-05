@@ -14,7 +14,7 @@ import Header from '../components/Header'
 //      TRY making drop animation consistent
 export default function Main() {
         const { dispatch } = useTasksContext()
-        const { user_id, dispatch: userDispatch } = userUserContext()
+        const { user, dispatch: userDispatch } = userUserContext()
         const [ isLoading, setIsLoading ] = useState(true)
 
         useEffect(() => {

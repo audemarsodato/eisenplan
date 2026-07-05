@@ -6,7 +6,7 @@ import useToastContext from '../hooks/useToastContext'
 export default function Login() {
         const [ email, setEmail ] = useState(null)
         const [ password, setPassword ] = useState(null)
-        const [ showPassword, setShowPasssword ] = useState(true)
+        const [ showPassword, setShowPasssword ] = useState(false)
 
         const [ isLoading, setIsLoading ] = useState(false)
         const { showToast } = useToastContext()
@@ -65,7 +65,7 @@ export default function Login() {
                                                 </div>
                                         </div>
 
-                                        <button type="submit" onClick={handleLogin}>Log in</button>
+                                        <button type="submit" onClick={handleLogin}>{isLoading ? 'Logging in...' : 'Log in'}</button>
                                 </form>
                         </div>
                 </section>

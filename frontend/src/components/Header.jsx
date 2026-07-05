@@ -1,13 +1,18 @@
 import userUserContext from "../hooks/useUserContext"
 
 export default function Header() {
-        const { user } = userUserContext()
+        const { user, dispatch } = userUserContext()
+
+        function handleLogout() {
+                localStorage.removeItem('user')
+                dispatch({type: 'LOGOUT'})
+        }
 
         return (
                 <header>
-                        <p>{user}</p>
+                        <p>{user.email}</p>
                         <div className="actions">
-                                <button className="logout-button">Log out</button>
+                                <button className="logout-button" onClick={handleLogout}>Log out</button>
                         </div>
                 </header>
         )
