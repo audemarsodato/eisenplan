@@ -162,6 +162,23 @@ body {
         transition: opacity 0.5s ease;
 }
 
+.blink-light {
+        animation: blink-light 1s ease-in-out;
+        animation-iteration-count: 3;
+}
+
+@keyframes blink-light {
+        0% {
+                color: var(--text-color);
+        }
+        50% {
+                color: var(--solid-white);
+        }
+        100% {
+                color: var(--text-color);
+        }
+}
+
 .empty-quadrant-label {
         position: absolute;
         top: 50%;

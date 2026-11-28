@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { DragDropProvider, useDroppable } from '@dnd-kit/react'
+
 import TaskCard from  './TaskCard'
 import Quadrant from './Quadrant'
 import TaskSkeleton from './TaskSkeleton'
@@ -139,10 +140,9 @@ export default function Quadrants({ onDelete, isLoading }) {
                                                 {populateQuadrant(4)}
                                         </div>
                                 </Quadrant>
-
                         </DragDropProvider>
 
-                        <div className={isEmpty ? 'empty-prompt' : 'empty-prompt hidden'}>
+                        <div className={`empty-prompt ${!isEmpty ? 'hidden' : 'blink-light'}`}>
                                 <p><strong>Add a task below</strong> <br /> then drag to organize</p>
                         </div>
                 </div>

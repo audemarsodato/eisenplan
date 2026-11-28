@@ -4,8 +4,8 @@ import userUserContext from '../hooks/useUserContext'
 import useToastContext from '../hooks/useToastContext'
 
 export default function Signup() {
-        const [ email, setEmail ] = useState(null)
-        const [ password, setPassword ] = useState(null)
+        const [ email, setEmail ] = useState('')
+        const [ password, setPassword ] = useState('')
         const [ showPassword, setShowPasssword ] = useState(false)
 
         const [ isLoading, setIsLoading ] = useState(false)
@@ -33,8 +33,8 @@ export default function Signup() {
                 }
 
                 localStorage.setItem('user', JSON.stringify(json))
-                dispatch({type: 'LOGIN', payload: json})
                 setIsLoading(false)
+                dispatch({type: 'LOGIN', payload: json})
         }
 
         return (
@@ -47,7 +47,7 @@ export default function Signup() {
                                 <p className="login-prompt">
                                         <span>Already have an account?</span> <Link to="/login">Log in</Link>
                                 </p>
-                                <form>
+                                <form onSubmit={handleSignup}>
                                         <label>E-mail</label> 
                                         <br />
                                         <input type="email" className="email-input" onChange={event => setEmail(event.target.value)}/>
@@ -65,7 +65,7 @@ export default function Signup() {
                                                 </div>
                                         </div>
 
-                                        <button type="submit" onClick={handleSignup} disabled={isLoading}>{isLoading ? 'Signing up...' : 'Sign up'}</button>
+                                        <button type="submit" disabled={isLoading}>{isLoading ? 'Signing up...' : 'Sign up'}</button>
                                 </form>
                         </div>
                 </section>
