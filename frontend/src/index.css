@@ -613,4 +613,8 @@ body {
         .scrollable {
                 padding: 16px 12px 12px 12px;
         }
+
+        .spinner-wrapper {
+                top: 50%;
+        }
 }

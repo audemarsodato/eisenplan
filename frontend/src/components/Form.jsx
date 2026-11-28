@@ -6,7 +6,7 @@ import { isFull } from '../utilities'
 import Spinner from "./icons/Spinner"
 
 export default function Form({ isLoading }) {
-        const [ taskInput, setTaskInput ] = useState(null)
+        const [ taskInput, setTaskInput ] = useState('')
         const { tasks, dispatch } = useTasksContext()
         const { showToast } = useToastContext()
         const { user } = userUserContext()
