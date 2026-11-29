@@ -51,7 +51,8 @@ body {
         background-color: var(--white);
 }
 
-.app header p {
+.app .header__username {
+        font-size: 14px;
         font-weight: 600;
         opacity: 0.6;
 }
