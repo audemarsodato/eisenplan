@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 import userUserContext from '../hooks/useUserContext'
 import useToastContext from '../hooks/useToastContext'
 
+// TODO
+//      wrap the fetch with try catch to handle internet connection errors and unresponsive backend api
+//      create a reusable component for the password input in signup and login
 export default function Login() {
         const [ email, setEmail ] = useState(null)
         const [ password, setPassword ] = useState(null)

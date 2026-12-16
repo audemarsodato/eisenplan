@@ -54,9 +54,6 @@ export default function Form({ isLoading }) {
                 }
         }
 
-        {/*
-                Make the placeholder change after unfocused
-        */}
         let tasksSamples = [
                 'Finish drafting Chapter 1 by 9:00 AM Monday',
                 'Submit internship application before Friday',
@@ -77,13 +74,15 @@ export default function Form({ isLoading }) {
 
         return (
                 <form onSubmit={handleSubmit}>
-                        { (isAdding || isLoading) &&
+                        {(isAdding || isLoading) &&
                                 <Spinner />
                         }
+
                         <input type='text' 
                                 placeholder={isLoading ? 'Loading tasks...' : placeholder} 
                                 disabled={isLoading || isAdding} 
-                                value={taskInput} onChange={event => setTaskInput(event.target.value)}
+                                value={taskInput} 
+                                onChange={event => setTaskInput(event.target.value)}
                         />
                         {/* 
                         <p>Write clear, actionable tasks. Start with a verb and include a deadline when possible.</p>

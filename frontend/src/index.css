@@ -314,11 +314,13 @@ body {
 }
 
 .delete-modal-title {
+        font-size: 1rem;
         color: var(--deep-red);
 }
 
 .modal-message {
         opacity: 0.7;
+        font-size: 0.875rem;
 }
 
 .modal-task {
@@ -345,7 +347,7 @@ body {
         border-radius: 4px;
 
         cursor: pointer;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, font-weight 0.3s ease;
 }
 
 .delete-task-button {

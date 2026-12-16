@@ -3,6 +3,9 @@ import useTasksContext from '../hooks/useTasksContext'
 import userUserContext from '../hooks/useUserContext'
 import useToastContext from '../hooks/useToastContext'
 
+// TODO
+//      Disable the close modal in cancel and modal window when deleting or isloading to prevent interuptions
+//      Fallback when delete fetch does not work?
 export default function DeleteModal({ taskToDelete, closeModal }) {
         const { dispatch } = useTasksContext()
         const { user } = userUserContext()
@@ -28,6 +31,7 @@ export default function DeleteModal({ taskToDelete, closeModal }) {
 
                         if (!response.ok) {
                                 showToast('Failed to delete task')
+                                return // return in a try block still executes finally block
                         }
 
                         dispatch({type: 'DELETE', payload: json})
@@ -41,11 +45,8 @@ export default function DeleteModal({ taskToDelete, closeModal }) {
                 }
         }
         
-        /* 
-                Disable the close modal in cancel and modal window when deleting or isloading to prevent interuptions
-        */
         return (
-                <section onClick={closeModal} className='delete-modal-window'>
+                <section onClick={() => !isLoading && closeModal()} className='delete-modal-window'>
                         <section onClick={event => event.stopPropagation()} className="delete-modal-body">
                                 <h2 className="delete-modal-title">Delete task?</h2>
                                 <br />
@@ -54,8 +55,8 @@ export default function DeleteModal({ taskToDelete, closeModal }) {
                                 <p className="modal-task">{taskToDelete.title}</p>
                                 <br />
                                 <div className="modal-buttons">
-                                        <button onClick={closeModal} className="cancel-delete-button">Cancel</button>
                                         <button onClick={deleteTask} className="delete-task-button" disabled={isLoading}>{isLoading ? 'Deleting...': 'Delete'}</button>
+                                        <button onClick={closeModal} disabled={isLoading} className="cancel-delete-button">Cancel</button>
                                 </div>
                         </section>
                 </section>

@@ -32,7 +32,7 @@ export function TasksContextProvider({ children }) {
 
         return (
                 <TasksContext.Provider value={{...state, dispatch}}>
-                        { children }
+                        {children}
                 </TasksContext.Provider>
         )
 }

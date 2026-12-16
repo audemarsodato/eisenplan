@@ -7,23 +7,17 @@ import DeleteModal from '../components/DeleteModal'
 import Header from '../components/Header'
 
 // TODOS:
-//      drag reordering for task
 //      stack task, make it an array of toasts
 //      add animation transition when marking tasks done or deleting tasks
-//      q3 and q4 colors may be too bright
-//      TRY making drop animation consistent
+//      line 36: No error prompt to user; Add a toast when fetching tasks failed
+//      Make the placeholder change after unfocused
 export default function Main() {
         const { dispatch } = useTasksContext()
         const { user, dispatch: userDispatch } = userUserContext()
         const [ isLoading, setIsLoading ] = useState(true)
-
-        useEffect(() => {
-                getTasks()
-        }, [])
-
         const [ taskToDelete, setTaskToDelete ] = useState(null)
         
-        async function getTasks() {
+        const getTasks = async () => {
                 try {
                         const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks`, {
                                 headers: {
@@ -35,11 +29,16 @@ export default function Main() {
                 }
                 catch(error) {
                         console.log(error)
+                        // No error prompt to user?
                 }
                 finally {
                         setIsLoading(false)
                 }
         }
+
+        useEffect(() => {
+                getTasks()
+        }, [])
 
         return (
                 <section className='app'>

@@ -3,6 +3,8 @@ import useTasksContext from '../hooks/useTasksContext'
 import { useEffect } from 'react'
 import userUserContext from '../hooks/useUserContext'
 
+// NOTES:
+//      No fallback at failed mark task done; line 32
 export default function TaskCard({ task, isTopTask, onDelete }) {
         const { dispatch } = useTasksContext()
         const { user } = userUserContext()
@@ -29,10 +31,6 @@ export default function TaskCard({ task, isTopTask, onDelete }) {
                 catch (error) {
                         console.log(error)
                 }
-        }
-
-        function moveTask(newQuadrant) {
-                dispatch({type: 'UPDATE', payload: {_id, quadrant: newQuadrant}})
         }
 
         return (

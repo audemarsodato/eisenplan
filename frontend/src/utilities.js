@@ -2,7 +2,8 @@
 // and has not yet improve the structure of the code
 
 export function isFull(targetQuadrant, tasks) {
-        const maxTaskLength = 3
+        const maxTasksPerQuadrant = 3
         const quadrantTasksCount = tasks.filter(task => task.quadrant === targetQuadrant && task.status === 'pending').length
-        return quadrantTasksCount >= maxTaskLength
+        
+        return quadrantTasksCount >= maxTasksPerQuadrant
 }

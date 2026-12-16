@@ -24,41 +24,41 @@ export default function Quadrants({ onDelete, isLoading }) {
         
         const displayTasks = (quadrantId) => tasks && 
                 tasks.filter(task => task.quadrant === quadrantId && task.status === 'pending')
-                .sort((taskA, taskB) => taskA.createdAt - taskB.createdAt)
+                .sort((taskA, taskB) => new Date(taskA.createdAt) - new Date(taskB.createdAt)) // oldest at the top new at the end
                 .map((task, index) => <TaskCard onDelete={onDelete} key={task._id} task={task} isTopTask={index === 0}/>)
 
-        const displaySkeleton = () => Array.from({length: 3}).map(() => <TaskSkeleton />)
+        const displaySkeleton = () => Array.from({length: 3}).map((_, index) => <TaskSkeleton key={index} />) // _ as the first param, if theres just a single index param the map method thinks that its from the element from he array
 
         const populateQuadrant = (quadrantId) => isLoading ? displaySkeleton() : displayTasks(quadrantId)
         
         async function moveTask(taskId, targetQuadrant) {
                 const task = tasks.find(task => task._id === taskId)
                 
-                if (task.quadrant !== targetQuadrant) {
-                        if (isFull(targetQuadrant, tasks)) {
-                                showToast('Can’t move here — this quadrant already has 3 tasks.')
-                                setHovered(0)
-                                return
-                        }
+                if (task.quadrant === targetQuadrant) return
 
-                        dispatch({type: 'UPDATE', payload: {_id: taskId, quadrant: targetQuadrant}})
-                        try {
-                                const updates = {...task, quadrant: targetQuadrant}
-                                const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks/${task._id}`, {
-                                        method: 'PATCH',
-                                        headers: {
-                                                'Content-Type': 'application/json',
-                                                authorization: `Bearer ${user.token}`
-                                        },
-                                        body: JSON.stringify(updates)
-                                })
-                                // const json = await response.json()
+                if (isFull(targetQuadrant, tasks)) {
+                        showToast('Can’t move here — this quadrant already has 3 tasks.')
+                        setHovered(0)
+                        return
+                }
 
-                                // dispatch({type: 'UPDATE', payload: json}) // delays the visual update
-                        }
-                        catch (error) {
-                                console.log(error)
-                        }
+                dispatch({type: 'UPDATE', payload: {_id: taskId, quadrant: targetQuadrant}})
+                try {
+                        const updates = {...task, quadrant: targetQuadrant}
+                        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/tasks/${task._id}`, {
+                                method: 'PATCH',
+                                headers: {
+                                        'Content-Type': 'application/json',
+                                        authorization: `Bearer ${user.token}`
+                                },
+                                body: JSON.stringify(updates)
+                        })
+                        // const json = await response.json()
+
+                        // dispatch({type: 'UPDATE', payload: json}) // delays the visual update
+                }
+                catch (error) {
+                        console.log(error) // No fallback?
                 }
         }
 
