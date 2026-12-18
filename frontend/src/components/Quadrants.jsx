@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DragDropProvider, useDroppable } from '@dnd-kit/react'
+import { DragDropProvider } from '@dnd-kit/react'
 
 import TaskCard from  './TaskCard'
 import Quadrant from './Quadrant'

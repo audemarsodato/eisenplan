@@ -1,0 +1,307 @@
+.kanban {
+        --bg-color: #2b2b2b;
+        --bg-color-fade: rgba(43, 43, 43, 0.6);
+        --text-color: #F4F5F7;
+
+        width: 100dvw;
+
+        background-color: var(--bg-color);
+}
+
+.kanban-container {
+        margin: auto;
+        max-width: 1000px;
+        height: 100vh;
+        
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 8px;
+}
+
+.kanban__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 1rem 1rem 0 1rem;
+}
+
+.kanban__header__username {
+        font-size: 0.875rem;
+
+        color: var(--text-color);
+        font-weight: 600;
+}
+
+.kanban__header__actions {
+        display: flex;
+        gap: 16px;
+}
+
+.kanban__header__actions .toggle-kanban {
+        font-size: 0.875rem;
+        color: #00ffc8;
+        font-weight: 600;
+        text-decoration: underline;
+}
+
+.kanban__header__actions .logout-button {
+        color: #FFB7B7;
+        border: none;
+        background-color: rgba(0, 0, 0, 0);
+        font-weight: 600;
+        cursor: pointer;
+        opacity: 0.7;
+
+        transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.kanban__header__actions .logout-button:hover {
+        opacity: 1;
+        color: #ff7979;
+}
+
+.kanban-board {
+        display: grid;
+        grid-template-rows: auto 1fr;
+
+        background-color: var(--text-color);
+        border-radius: 1.5rem;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+}
+
+.kanban-board__columns {
+        display: flex;
+        justify-content: space-between;
+
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+}
+
+.kanban-board__title-header-input {
+        font-size: 1.2rem;
+        width: 100%;
+
+        font-weight: 800;
+        color: var(--bg-color);
+        background-color: rgba(0, 0, 0, 0);
+        border: none;
+        border-radius: 2.5rem;
+        padding: 1rem 1rem 0.5rem 2rem;
+        
+}
+
+.kanban-board__title-header-input::placeholder {
+        color: var(--bg-color);
+        opacity: 60%;
+        font-weight: 800;
+}
+
+.kanban-board__title-header-input:focus {
+        outline: none;
+}
+
+.kanban-board__title-header {
+        border-bottom: 2px solid var(--bg-color-fade);
+}
+
+.kanban-board__column {
+        flex: 1;
+
+        padding: 1rem 1rem 1rem 1rem;
+}
+
+.kanban-board__column__title {
+        margin-left: 1rem;
+        font-size: 1.2rem;
+
+        font-weight: 800;
+        color: var(--bg-color);
+        opacity: 80%;
+        /* text-align: center; */
+}
+
+.kanban-board__column__tasks {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+
+        gap: 0.875rem;
+        height: 100%;
+        min-height: 0;
+        padding: 0 0 2.5rem 0;
+        margin-top: 1rem;
+
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+}
+
+.kanban-board__column__tasks::-webkit-scrollbar {
+        display: none;
+}
+
+.line-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+}
+
+.line-divider__line {
+        /* height: 100%; */
+        height: 85%;
+        width: 2px;
+        /* width: 1px; */
+        background-color: var(--bg-color-fade);
+}
+
+.kanban-board__task-card {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        /* padding: 1rem; */
+
+        border-radius: 8px;
+        background-color: var(--bg-color);
+
+        transition: scale 0.3s ease, opacity 0.3s ease, background-color 0.1s ease;
+}
+
+.kanban-board__task-card.dragging {
+        opacity: 60%;
+        scale: 1.05;
+}
+
+.kanban-board__task-card.hover-delete {
+        opacity: 80%;
+        background-color: #ff0000;
+}
+
+.kanban-board__task-card__drag-handle__icon {
+        /* font-size: 1.2rem; */
+        padding: 1rem 0.5rem 1rem 0.5rem;
+
+        font-weight: 100;
+        color: var(--text-color);
+        cursor: grab;
+        user-select: none;
+}
+
+.kanban-board__task-card__task {
+        padding: 1.5rem 1.5rem 1.5rem 0;
+}
+
+.kanban-board__task-card__task__title {
+        font-size: 0.875rem;
+        /* margin-left: 0.875rem; */
+        
+        color: var(--text-color);
+        line-height: 1.5;
+        font-weight: 600;
+}
+
+.kanban-form {
+        margin: 0.875rem 0 1rem 0;
+}
+
+.kanban-form__input {
+        font-size: 0.875rem;
+        width: 100%;
+        padding: 1rem 1.5rem;
+        
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        /* border: 1px solid #b6b7b9; */
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+
+        box-shadow: -1px -1px 12px #7a7a7a,  1px 1px 8px #595959;
+}
+
+.kanban-form__input::placeholder {
+        color: var(--text-color);
+        opacity: 60%;
+}
+
+.kanban-form__input:focus {
+        outline: none;
+}
+
+.drag-to-delete {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 10;
+
+        width: 100%;
+        height: 50%;
+}
+
+.drag-to-delete__backdrop-shadow {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+
+        height: 100%;
+        width: 100%;
+
+        background: radial-gradient(ellipse 100% 30% at 50% 100%, rgba(0, 0, 0, 0.622), transparent);
+
+        animation: fadeup 0.6s ease;
+}
+
+@keyframes fadeup {
+        0% {
+                transform: translateY(200px);
+        }
+        100% {
+                transform: translateY(0);
+        }
+}
+
+.drag-to-delete__delete {
+        position: fixed;
+        bottom: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+
+        animation: popup 0.3s cubic-bezier(.7,.16,.43,.95);
+}
+
+@keyframes popup {
+        0% {
+                transform: translate(-50%,100px);
+        }
+        55% {
+                transform: translate(-50%, -16px);
+        }
+        70% {
+                transform: translate(-50%, 8px);
+        }
+        85% {
+                transform: translate(-50%, -4px);
+        }
+        100% {
+                transform: translate(-50%, 0);
+        }
+}
+
+.drag-to-delete__delete__icon {
+        font-size: 2.5rem;
+        padding: 0.5rem;
+
+        color: #ff0000;
+        border-radius: 50%;
+}
+
+.drag-to-delete__delete__icon.hover {
+        color: #ff0000;
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
