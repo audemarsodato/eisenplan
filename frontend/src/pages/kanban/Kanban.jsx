@@ -72,7 +72,7 @@ export default function Kanban() {
 
         useEffect(() => {
                 setTasksInitialized(false)
-                const tasks = JSON.parse(localStorage.getItem('kanbanTasks'))
+                const tasks = JSON.parse(localStorage.getItem('kanbanTasks')) ?? []
 
                 setKanbanTasks(tasks)
                 setTasksInitialized(true)
@@ -81,7 +81,8 @@ export default function Kanban() {
         useEffect(() => {
                 if (!tasksInitialized) return
 
-                console.log('tasks saved')
+                if (!kanbanTasks) return
+
                 localStorage.setItem('kanbanTasks', JSON.stringify(kanbanTasks))
         }, [kanbanTasks])
         
