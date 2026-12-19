@@ -20,7 +20,7 @@ export function UserContextProvider({children}) {
                 user: null
         })
 
-        console.log('User context:', state)
+        // console.log('User context:', state)
 
         useEffect(() => {
                 const initUser = async () => {

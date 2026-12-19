@@ -8,6 +8,7 @@ import LineDivider from './components/LineDivider'
 import DragToDelete from './components/DragToDelete'
 import useToastContext from '../../hooks/useToastContext'
 
+// TODO move these to a constants file
 const kanbanTaskStatus =  {
         todo: 'todo',
         inProgress: 'in_progress',
@@ -15,6 +16,7 @@ const kanbanTaskStatus =  {
 }
 const initialStatus = kanbanTaskStatus.todo
 const maxTasksInProgress = 1
+const maxTitleLengthChar = 50
 
 // Nice-to-Have:
 //      task card stacking when dropping task; making the newly added to the bottom and stacking them by the order they are added
@@ -70,10 +72,24 @@ export default function Kanban() {
                 setKanbanTasks(current => current.filter(task => task._id !== taskId))
         }
 
+        const handleOnChangeTitle = (event) => {
+                const titleInput = (event.target.value)
+
+                if (titleInput.length >= maxTitleLengthChar) {
+                        showToast('Board title maximum of 50 characters only')
+                        return
+                }
+
+                setKanbanBoardTitle(titleInput)
+                localStorage.setItem('kanbanBoardTitle', titleInput.trim())
+        }
+
         useEffect(() => {
                 setTasksInitialized(false)
                 const tasks = JSON.parse(localStorage.getItem('kanbanTasks')) ?? []
+                const kanbanBoardTitle = localStorage.getItem('kanbanBoardTitle') ?? ''
 
+                setKanbanBoardTitle(kanbanBoardTitle)
                 setKanbanTasks(tasks)
                 setTasksInitialized(true)
         }, [])
@@ -93,7 +109,13 @@ export default function Kanban() {
 
                                 <section className="kanban-board">
                                         <div className="kanban-board__title-header">
-                                                <input type="text" className="kanban-board__title-header-input" placeholder='Enter Kanban Board Title...' value={kanbanBoardTitle} onChange={event => setKanbanBoardTitle(event.target.value)}/>
+                                                <input 
+                                                        type="text" 
+                                                        className="kanban-board__title-header-input" 
+                                                        placeholder='Enter Kanban Board Title...' 
+                                                        value={kanbanBoardTitle} 
+                                                        onChange={handleOnChangeTitle}
+                                                />
                                         </div>
 
                                         <div className="kanban-board__columns">
