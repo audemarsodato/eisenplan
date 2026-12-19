@@ -57,11 +57,22 @@ body {
         opacity: 0.6;
 }
 
-.app header .logout-button {
+.app header .actions {
+        display: flex;
+        gap: 16px;
+}
+
+.app header .actions .toggle-kanban {
+        font-size: 0.875rem;
         color: var(--deep-green);
+        font-weight: 600;
+        text-decoration: none;
+}
+
+.app header .logout-button {
+        color: var(--deep-red);
         border: none;
         background-color: rgba(0, 0, 0, 0);
-        text-decoration: underline;
         font-weight: 600;
         cursor: pointer;
         opacity: 0.7;

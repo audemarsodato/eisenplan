@@ -9,7 +9,7 @@ export default function TaskCard({ task, isTopTask, onDelete }) {
         const { dispatch } = useTasksContext()
         const { user } = userUserContext()
         const { _id, title, quadrant } = task
-        const { ref, listeners, attributes, isDragging, transform } = useDraggable({
+        const { ref, listeners, attributes, isDragging } = useDraggable({
                 id: _id
         })
 

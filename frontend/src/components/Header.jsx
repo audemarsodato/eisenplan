@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import userUserContext from "../hooks/useUserContext"
 
 export default function Header() {
@@ -14,6 +15,7 @@ export default function Header() {
                         <p className="header__username">{username}</p>
                         {/* <p></p> */}
                         <div className="actions">
+                                <Link className="toggle-kanban" to={'/kanban'}>Kanban</Link>
                                 <button className="logout-button" onClick={handleLogout}>Log out</button>
                         </div>
                 </header>
