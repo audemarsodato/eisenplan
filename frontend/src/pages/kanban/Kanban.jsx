@@ -27,7 +27,8 @@ export default function Kanban() {
         const [ hasColDivider, setHasColDivider ] = useState(false)
         const [ isDragging, setIsDragging ] = useState(false)
         const [ hoverOverDelete, setHoverOverDelete ] = useState(false)
-        const { showToast } = useToastContext()
+        const { showToast } = useToastContext() 
+        const [ tasksInitialized, setTasksInitialized ] = useState(false)
 
         const handleSubmit = (event) => {
                 event.preventDefault()
@@ -41,10 +42,11 @@ export default function Kanban() {
         }
 
         const updateTask = ({ taskId, targetColumnId }) => {
-                // if (!taskId || !targetColumnId) throw new Error('Task Id and Target Column required to update task')
                 if (!taskId || !targetColumnId) return
 
-                // if task status and target column is the same we skip
+                for (const task of kanbanTasks) {
+                        if (task._id === taskId && task.status === targetColumnId) return
+                }
 
                 if (targetColumnId === kanbanTaskStatus.inProgress) {
                         const inProgressCount = kanbanTasks.filter(task => task.status === kanbanTaskStatus.inProgress).length
@@ -69,7 +71,18 @@ export default function Kanban() {
         }
 
         useEffect(() => {
-                console.log(kanbanTasks)
+                setTasksInitialized(false)
+                const tasks = JSON.parse(localStorage.getItem('kanbanTasks'))
+
+                setKanbanTasks(tasks)
+                setTasksInitialized(true)
+        }, [])
+
+        useEffect(() => {
+                if (!tasksInitialized) return
+
+                console.log('tasks saved')
+                localStorage.setItem('kanbanTasks', JSON.stringify(kanbanTasks))
         }, [kanbanTasks])
         
         return (

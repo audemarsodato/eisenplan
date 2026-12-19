@@ -280,13 +280,13 @@
                 transform: translate(-50%,100px);
         }
         55% {
-                transform: translate(-50%, -16px);
+                transform: translate(-50%, -8px);
         }
         70% {
-                transform: translate(-50%, 8px);
+                transform: translate(-50%, 4px);
         }
         85% {
-                transform: translate(-50%, -4px);
+                transform: translate(-50%, -2px);
         }
         100% {
                 transform: translate(-50%, 0);
