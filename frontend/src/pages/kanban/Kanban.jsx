@@ -105,10 +105,16 @@ export default function Kanban() {
                                                                 setHoverOverDelete(event.operation.target?.id === 'delete')
                                                         }}
                                                         onDragEnd={event => {
-                                                                if (event.canceled) return
+                                                                if (event.canceled) {
+                                                                        setIsDragging(false)
+                                                                        return
+                                                                }
                                                                 
                                                                 const targetColumnId = event.operation.target?.id
-                                                                if (!targetColumnId) return
+                                                                if (!targetColumnId) {
+                                                                        setIsDragging(false)
+                                                                        return
+                                                                }
 
                                                                 const taskId = event.operation.source.id
 
