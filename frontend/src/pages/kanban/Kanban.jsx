@@ -81,7 +81,6 @@ export default function Kanban() {
         useEffect(() => {
                 if (!tasksInitialized) return
 
-                console.log('tasks saved')
                 localStorage.setItem('kanbanTasks', JSON.stringify(kanbanTasks))
         }, [kanbanTasks])
         
